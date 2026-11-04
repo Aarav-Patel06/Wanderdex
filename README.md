@@ -55,6 +55,7 @@ Migrations are applied **by hand** in the Supabase SQL Editor (the Supabase CLI 
 | 3 | [`20261004000000_google_call_log.sql`](supabase/migrations/20261004000000_google_call_log.sql) | The `google_call_log` table for the monthly Google cap (server only) |
 | 4 | [`20261006000000_more_categories.sql`](supabase/migrations/20261006000000_more_categories.sql) | The Sports, Campus, Airport, and City categories |
 | 5 | [`20261006010000_trip_import.sql`](supabase/migrations/20261006010000_trip_import.sql) | Trip Photos: the shared `nearby_cache` and `import_log` tables (server only), and `visits.import_id` / `import_stop` with their unique index |
+| 6 | [`20261104120000_restore_set_updated_at_search_path.sql`](supabase/migrations/20261104120000_restore_set_updated_at_search_path.sql) | Puts back `set search_path = ''` on `set_updated_at()`, which another app on the same Supabase project had overwritten |
 
 For each file: copy it to the clipboard, then in Supabase open **SQL Editor** → **New query**, paste, and click **Run**.
 
@@ -64,6 +65,7 @@ Get-Content supabase\migrations\20260929000000_tighten_grants.sql -Raw | Set-Cli
 Get-Content supabase\migrations\20261004000000_google_call_log.sql -Raw | Set-Clipboard
 Get-Content supabase\migrations\20261006000000_more_categories.sql -Raw | Set-Clipboard
 Get-Content supabase\migrations\20261006010000_trip_import.sql -Raw | Set-Clipboard
+Get-Content supabase\migrations\20261104120000_restore_set_updated_at_search_path.sql -Raw | Set-Clipboard
 ```
 
 (Run one line, paste and run it in Supabase, then the next line.)
